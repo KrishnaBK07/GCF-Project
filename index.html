@@ -3,520 +3,707 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LaundryXpress - Hostel Laundry Service</title>
+    <title>LaundryXpress | Smart Hostel Laundry</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
     <style>
         :root {
-            --blue: #00337a;
-            --orange: #e37932;
-            --light: #f5f8fc;
-            --white: #ffffff;
-            --text: #1f2937;
-            --muted: #6b7280;
-            --line: #d7e1ec;
+            
+            --primary: #e37932;       
+            --primary-dark: #00337a;  
+            --secondary: #00b4d8;     
+            --bg: #f0f9ff;            
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --accent-soft: #caf0f8;   
+            --success: #10b981;
         }
 
         * {
-            box-sizing: border-box;
             margin: 0;
             padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
         }
 
-        @keyframes fadeUp {
-            from {
-                opacity: 0;
-                transform: translateY(10px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+        html {
+            scroll-behavior: smooth;
         }
 
         body {
-            font-family: Arial, Helvetica, sans-serif;
-            background: var(--light);
-            color: var(--text);
-            line-height: 1.5;
+            background-color: var(--bg);
+            color: var(--text-main);
+            line-height: 1.6;
+            
+            
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(0, 180, 216, 0.1) 0%, transparent 20%),
+                radial-gradient(circle at 90% 50%, rgba(0, 74, 173, 0.08) 0%, transparent 25%),
+                radial-gradient(circle at 30% 80%, rgba(0, 180, 216, 0.05) 0%, transparent 15%);
+            background-attachment: fixed; 
         }
 
-        .container {
-            width: min(1050px, 92%);
-            margin: 0 auto;
-        }
-
+    
         header {
-            background: var(--white);
-            border-bottom: 1px solid var(--line);
             position: sticky;
             top: 0;
-            z-index: 10;
-            box-shadow: 0 3px 10px rgba(0, 51, 122, 0.08);
-        }
-
-        .topbar {
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 16px;
-            padding: 14px 0;
-            flex-wrap: wrap;
+            padding: 15px 7%;
+            box-shadow: 0 4px 15px rgba(0, 74, 173, 0.08); 
+            border-bottom: 3px solid var(--secondary); 
         }
 
         .logo {
-            font-size: 1.35rem;
-            font-weight: 700;
-            color: var(--blue);
+            font-weight: 800;
+            color: var(--primary);
+            font-size: 1.6rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            letter-spacing: -0.5px;
         }
 
         nav {
             display: flex;
-            gap: 14px;
-            flex-wrap: wrap;
+            gap: 5px;
         }
 
         nav a {
             text-decoration: none;
-            color: var(--text);
+            color: var(--text-main);
             font-size: 0.95rem;
-            padding: 6px 10px;
-            border-radius: 8px;
-            transition: all 0.22s ease;
+            font-weight: 500;
+            padding: 8px 20px;
+            border-radius: 50px;
+            transition: all 0.3s ease;
         }
 
-        nav a:hover {
-            color: var(--blue);
-            background: #edf2fb;
+        nav a:hover, nav a.active {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 4px 10px rgba(0, 74, 173, 0.3);
         }
 
+        
         .hero {
-            padding: 36px 0 28px;
+            padding: 80px 7% 50px;
+            display: flex;
+            justify-content: center;
         }
 
-        .hero-box {
-            display: grid;
-            grid-template-columns: 1.2fr 0.8fr;
-            gap: 18px;
-            background: var(--white);
-            border: 1px solid var(--line);
-            border-radius: 16px;
-            padding: 24px;
-            animation: fadeUp 0.5s ease both;
+        .hero-inner {
+            
+            background: linear-gradient(135deg, #ffffff 0%, #e0f2fe 100%);
+            border-radius: 30px;
+            padding: 50px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 50px;
+            width: 100%;
+            box-shadow: 0 20px 40px -10px rgba(0, 74, 173, 0.15);
+            border: 1px solid #bae6fd;
+        }
+
+        .hero-content {
+            flex: 1 1 400px;
+        }
+
+        .tagline {
+            display: inline-block;
+            background: var(--accent-soft);
+            color: var(--primary);
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
         }
 
         h1 {
-            font-size: clamp(1.6rem, 4vw, 2.3rem);
-            margin-bottom: 10px;
-            color: var(--blue);
+            font-size: 2.8rem;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            color: var(--primary); 
         }
 
-        .hero p {
-            color: var(--muted);
-            margin-bottom: 14px;
+        .hero-badges {
+            display: flex;
+            gap: 10px;
+            margin-top: 30px;
+            flex-wrap: wrap;
         }
 
-        .btn {
-            display: inline-block;
-            text-decoration: none;
-            background: var(--orange);
-            color: #fff;
-            border: none;
-            border-radius: 10px;
-            padding: 10px 16px;
+        .badge {
+            background: white;
+            border: 1px solid #bae6fd;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 500;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--primary);
+            color: white;
+            padding: 14px 32px;
+            border-radius: 50px;
             font-weight: 600;
-            transition: all 0.25s ease;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 10px 20px -5px rgba(0, 74, 173, 0.4);
         }
 
-        .btn:hover {
-            transform: translateY(-2px);
-            background: #d96b25;
+        .btn-primary:hover {
+            background: var(--secondary);
+            transform: translateY(-3px);
+            box-shadow: 0 15px 25px -5px rgba(0, 180, 216, 0.4);
         }
 
-        .quick-info {
-            background: #edf3fb;
-            border: 1px solid #cbd9ea;
-            border-radius: 14px;
-            padding: 16px;
-            animation: fadeUp 0.6s ease both;
+       
+        .section {
+            padding: 80px 7%;
         }
 
-        .quick-info h3 {
-            font-size: 1rem;
-            margin-bottom: 10px;
-            color: var(--blue);
+        .section-alt {
+            background: #ffffff; 
+            padding: 80px 7%;
+            border-top: 1px solid #e2e8f0;
+            border-bottom: 1px solid #e2e8f0;
         }
 
-        .quick-info ul {
-            padding-left: 18px;
-            color: #334155;
-            font-size: 0.95rem;
+        .section-header {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto 50px;
+        }
+
+        .section-header h2 {
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+            color: var(--text-main);
+        }
+
+        .cards {
             display: grid;
-            gap: 7px;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
         }
 
-        section {
-            padding: 18px 0 24px;
-        }
-
-        .section-head {
-            margin-bottom: 12px;
-        }
-
-        .section-head h2 {
-            font-size: 1.5rem;
-            color: var(--blue);
-            margin-bottom: 4px;
-        }
-
-        .section-head p {
-            color: var(--muted);
-        }
-
-        .grid3 {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 14px;
-        }
-
+        
         .card {
-            background: var(--white);
-            border: 1px solid var(--line);
-            border-radius: 14px;
-            padding: 14px;
-            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            background: white;
+            padding: 35px;
+            border-radius: 25px;
+            border: 1px solid #f0f9ff;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
         }
 
         .card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 10px 18px rgba(0, 51, 122, 0.10);
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 74, 173, 0.12);
+            border-color: var(--accent-soft);
+        }
+
+        .card-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--accent-soft), #e0f2fe);
+            color: var(--primary);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 25px;
         }
 
         .card h3 {
-            margin-bottom: 8px;
-            font-size: 1.05rem;
-            color: #1e3a8a;
-        }
-
-        .card p {
-            color: var(--muted);
-            font-size: 0.95rem;
-        }
-
-        .price {
-            color: var(--blue);
-            font-size: 1.6rem;
-            font-weight: 700;
-            margin: 4px 0;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+            color: var(--text-main);
         }
 
         .card ul {
-            padding-left: 18px;
-            margin-top: 8px;
-            color: #334155;
+            list-style: none;
+            margin-top: 20px;
+        }
+
+        .card ul li {
+            margin-bottom: 12px;
             font-size: 0.95rem;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .card ul li i {
+            color: var(--secondary); 
+            font-size: 0.9rem;
+        }
+
+        
+        .price {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin: 15px 0;
+        }
+        
+        .price span {
+            font-size: 1rem;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
+        .popular-tag {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            font-size: 0.8rem;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+            box-shadow: 0 4px 10px rgba(0, 74, 173, 0.3);
+        }
+
+        .card.popular {
+            border: 2px solid var(--secondary);
+            background: #fdfdfd;
+        }
+
+        
+        .contact-container {
             display: grid;
-            gap: 5px;
+            grid-template-columns: 2fr 1fr;
+            gap: 40px;
+            align-items: start;
         }
 
-        .card.dark {
-            background: var(--blue);
-            border-color: var(--blue);
-            color: #eef4ff;
+        .contact-form {
+            background: white;
+            padding: 40px;
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(0, 74, 173, 0.08);
+            border: 1px solid #f1f5f9;
         }
 
-        .card.dark h3,
-        .card.dark .price {
-            color: #ffffff;
-        }
-
-        .card.dark p,
-        .card.dark ul,
-        .card.dark small {
-            color: #dbe7ff;
-        }
-
-        .contact-grid {
-            display: grid;
-            grid-template-columns: 1.3fr 0.7fr;
-            gap: 14px;
-        }
-
-        form {
-            background: var(--white);
-            border: 1px solid var(--line);
-            border-radius: 14px;
-            padding: 14px;
-        }
-
-        .row {
+        .form-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 10px;
+            gap: 20px;
         }
 
-        .field {
-            margin-bottom: 10px;
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group.full {
+            grid-column: 1 / -1;
         }
 
         label {
             display: block;
-            margin-bottom: 5px;
+            margin-bottom: 8px;
             font-size: 0.9rem;
             font-weight: 600;
+            color: var(--text-main);
         }
 
-        input,
-        select,
-        textarea {
+        input, select {
             width: 100%;
-            border: 1px solid #c7d3e2;
-            border-radius: 9px;
-            padding: 10px;
-            font: inherit;
-            background: #fff;
-            transition: border-color 0.2s ease, box-shadow 0.2s ease;
-        }
-
-        input:focus,
-        select:focus,
-        textarea:focus {
-            outline: none;
-            border-color: #7ea2d3;
-            box-shadow: 0 0 0 3px rgba(0, 51, 122, 0.12);
-        }
-
-        .help {
-            background: #fff5ee;
-            border: 1px solid #f3d4be;
-            border-radius: 14px;
             padding: 14px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            outline: none;
+            background: #f8fafc;
         }
 
-        .help h3 {
-            color: #9a3412;
-            margin-bottom: 8px;
+        input:focus, select:focus {
+            border-color: var(--secondary);
+            background: white;
+            box-shadow: 0 0 0 4px rgba(0, 180, 216, 0.1);
         }
 
-        .help p {
-            margin-bottom: 8px;
-            color: #7c2d12;
-            font-size: 0.95rem;
+        .info-box {
+            background: linear-gradient(180deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 40px;
+            border-radius: 25px;
+            box-shadow: 0 15px 30px rgba(0, 74, 173, 0.3);
+        }
+
+        .info-box h3 {
+            margin-bottom: 25px;
+            font-size: 1.5rem;
+        }
+        
+        .info-item {
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        
+        .card[style*="background: #222f59"] {
+            background: linear-gradient(135deg, #1e293b, #0f172a) !important;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2) !important;
         }
 
         footer {
-            margin-top: 10px;
-            border-top: 1px solid var(--line);
-            background: #eef3fa;
-            color: #475569;
+            background: #0f172a;
+            color: #94a3b8;
             text-align: center;
-            padding: 14px 0 22px;
+            padding: 30px;
             font-size: 0.9rem;
+            border-top: 5px solid var(--secondary);
         }
 
-        @media (max-width: 900px) {
-            .hero-box,
-            .contact-grid {
-                grid-template-columns: 1fr;
+        
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+                padding: 15px;
             }
-
-            .grid3 {
-                grid-template-columns: repeat(2, 1fr);
-            }
-        }
-
-        @media (max-width: 640px) {
-            .grid3,
-            .row {
-                grid-template-columns: 1fr;
-            }
-
-            .topbar {
-                justify-content: center;
-            }
-
+            
             nav {
+                flex-wrap: wrap;
                 justify-content: center;
             }
 
-            .btn {
-                width: 100%;
+            .hero-inner {
+                padding: 30px 20px;
                 text-align: center;
+            }
+
+            .hero-content {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .hero-badges {
+                justify-content: center;
+            }
+
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2rem;
             }
         }
     </style>
 </head>
 <body>
-    <header>
-        <div class="container topbar">
-            <div class="logo">LaundryXpress</div>
-            <nav>
-                <a href="#home">Home</a>
-                <a href="#services">Services</a>
-                <a href="#plans">Plans</a>
-                <a href="#book">Book</a>
-            </nav>
+
+<header>
+    <div class="logo">
+        <i class="fa-solid fa-jug-detergent"></i> LaundryXpress
+    </div>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#services">Services</a>
+        <a href="#plans">Plans</a>
+        <a href="#contact">Book Now</a>
+    </nav>
+</header>
+
+<section id="home" class="hero">
+    <div class="hero-inner">
+        <div class="hero-content">
+            <span class="tagline">Exclusively for Hostel Students</span>
+            <h1>Smart Laundry <br>Inside Your Campus</h1>
+            <p style="color: var(--text-muted); margin-bottom: 25px; max-width: 450px;">
+                Ditch the manual washing. Choose between our premium <b>pickup service</b> or affordable <b>self-service units</b>. Fresh clothes in 24 hours.
+            </p>
+            <a href="#contact" class="btn-primary">
+                Book a Pickup <i class="fa-solid fa-arrow-right"></i>
+            </a>
+            
+            <div class="hero-badges">
+                <div class="badge"><i class="fa-solid fa-bolt text-primary"></i> 24h Delivery</div>
+                <div class="badge"><i class="fa-solid fa-coins text-primary"></i> Starts ₹20</div>
+                <div class="badge"><i class="fa-solid fa-school text-primary"></i> Campus ID Valid</div>
+            </div>
         </div>
-    </header>
+        <div style="flex: 1; min-width: 250px; text-align: center;">
+            <i class="fa-solid fa-shirt" style="font-size: 8rem; color: #caf0f8; filter: drop-shadow(0 10px 0 #90e0ef);"></i>
+        </div>
+    </div>
+</section>
 
-    <main>
-        <section id="home" class="hero">
-            <div class="container hero-box">
+<section id="services" class="section">
+    <div class="section-header">
+        <h2>How We Make Life Easier</h2>
+        <p style="color: var(--text-muted);">Three simple steps to fresh, ironed clothes.</p>
+    </div>
+    <div class="cards">
+        <div class="card">
+            <div class="card-icon"><i class="fa-solid fa-calendar-check"></i></div>
+            <h3>1. Book Slot</h3>
+            <p style="color: var(--text-muted); font-size: 0.9rem;">Fill the form below with your hostel details and preferred pickup time.</p>
+        </div>
+        <div class="card">
+            <div class="card-icon"><i class="fa-solid fa-soap"></i></div>
+            <h3>2. We Wash & Iron</h3>
+            <p style="color: var(--text-muted); font-size: 0.9rem;">Clothes are washed with premium detergent, dried, and steam ironed.</p>
+        </div>
+        <div class="card">
+            <div class="card-icon"><i class="fa-solid fa-truck-fast"></i></div>
+            <h3>3. Doorstep Delivery</h3>
+            <p style="color: var(--text-muted); font-size: 0.9rem;">Get your fresh laundry delivered back to your room within 24 hours.</p>
+        </div>
+    </div>
+</section>
+
+<section class="section-alt">
+    <div class="section-header">
+        <h2>Self-Service Washing Unit</h2>
+        <p style="color: var(--text-muted);">Prefer doing it yourself? Use our automated machines.</p>
+    </div>
+    <div class="cards">
+        <div class="card">
+            <h3>Quick Wash</h3>
+            <p class="price">₹20 <span>/ cycle</span></p>
+            <ul>
+                <li><i class="fa-solid fa-check"></i> 15 Minutes Cycle</li>
+                <li><i class="fa-solid fa-check"></i> Ideal for 3-4 clothes</li>
+                <li><i class="fa-solid fa-check"></i> Detergent not included</li>
+            </ul>
+        </div>
+        <div class="card">
+            <h3>Normal Wash</h3>
+            <p class="price">₹30 <span>/ cycle</span></p>
+            <ul>
+                <li><i class="fa-solid fa-check"></i> 40 Minutes Cycle</li>
+                <li><i class="fa-solid fa-check"></i> Up to 7kg Load</li>
+                <li><i class="fa-solid fa-check"></i> Detergent included</li>
+            </ul>
+        </div>
+        <div class="card" style="background: #222f59; color: white; border: none;">
+            <h3 style="color: white;">Unit Timings</h3>
+            <div style="margin-top: 20px; display: flex; flex-direction: column; gap: 15px;">
                 <div>
-                    <h1>Easy Laundry Service for Hostel Students</h1>
-                    <p>Book your laundry pickup, choose a plan, and get clothes back on time. No need to spend your weekend washing by hand.</p>
-                    <a href="#book" class="btn">Book Laundry Slot</a>
+                    <small style="color: #94a3b8;">Timing</small>
+                    <div style="font-size: 1.1rem; font-weight: 600;">24x7</div>
                 </div>
-                <aside class="quick-info">
-                    <h3>Quick Details</h3>
-                    <ul>
-                        <li>Pickup from hostel block</li>
-                        <li>Self wash machine available</li>
-                        <li>UPI payment supported</li>
-                        <li>Student friendly monthly plans</li>
-                    </ul>
-                </aside>
-            </div>
-        </section>
-
-        <section id="services" style="animation: fadeUp 0.65s ease both;">
-            <div class="container">
-                <div class="section-head">
-                    <h2>How It Works</h2>
-                    <p>Simple process in 3 steps.</p>
-                </div>
-                <div class="grid3">
-                    <article class="card">
-                        <h3>1. Submit Form</h3>
-                        <p>Fill basic details, hostel block, and preferred date.</p>
-                    </article>
-                    <article class="card">
-                        <h3>2. We Wash</h3>
-                        <p>Clothes are washed, dried, and folded carefully.</p>
-                    </article>
-                    <article class="card">
-                        <h3>3. Delivery</h3>
-                        <p>Clean clothes are delivered back at your block.</p>
-                    </article>
+                <div>
+                    <small style="color: #94a3b8;">Payment Mode</small>
+                    <div style="font-size: 1.1rem; font-weight: 600;">UPI</div>
                 </div>
             </div>
-        </section>
+        </div>
+    </div>
+</section>
 
-        <section id="plans" style="animation: fadeUp 0.75s ease both;">
-            <div class="container">
-                <div class="section-head">
-                    <h2>Plans and Pricing</h2>
-                    <p>Choose one-time self wash or monthly subscription.</p>
+<section id="plans" class="section">
+    <div class="section-header">
+        <h2>Student Subscriptions</h2>
+        <p style="color: var(--text-muted);">Save money with our weekly and monthly laundry plans.</p>
+    </div>
+    <div class="cards">
+        <div class="card">
+            <h3>Basic Plan</h3>
+            <p class="price">₹159 <span>/ month</span></p>
+            <p style="font-size: 0.9rem; color: var(--text-muted);">Wash & Fold</p>
+            <ul>
+                <li><i class="fa-solid fa-check"></i> Up to 15 pairs of Clothes</li>
+                <li><i class="fa-solid fa-check"></i> 48hr Delivery</li>
+                <li><i class="fa-solid fa-check"></i> Pickup from Common Room</li>
+            </ul>
+            <button class="btn-primary" style="width: 100%; justify-content: center; margin-top: 20px; background: var(--secondary);">Select Basic</button>
+        </div>
+        
+        <div class="card popular">
+            <span class="popular-tag">MOST POPULAR</span>
+            <h3>Standard Plan</h3>
+            <p class="price">₹259 <span>/ month</span></p>
+            <p style="font-size: 0.9rem; color: var(--text-muted);">Wash, Iron & Fold</p>
+            <ul>
+                <li><i class="fa-solid fa-check"></i> Up to 25 pairs of Clothes</li>
+                <li><i class="fa-solid fa-check"></i> 24hr Priority Delivery</li>
+                <li><i class="fa-solid fa-check"></i> Room Door Pickup</li>
+            </ul>
+            <button class="btn-primary" style="width: 100%; justify-content: center; margin-top: 20px;">Select Standard</button>
+        </div>
+
+        <div class="card">
+            <h3>Premium Plan</h3>
+            <p class="price">₹349 <span>/ month</span></p>
+            <p style="font-size: 0.9rem; color: var(--text-muted);">Complete Care</p>
+            <ul>
+                <li><i class="fa-solid fa-check"></i> UP to 40 pairs Clothes</li>
+                <li><i class="fa-solid fa-check"></i> Same Day Express</li>
+                <li><i class="fa-solid fa-check"></i> Stain Removal Treatment</li>
+            </ul>
+            <button class="btn-primary" style="width: 100%; justify-content: center; margin-top: 20px; background: var(--secondary);">Select Premium</button>
+        </div>
+    </div>
+</section>
+
+<section id="contact" class="section-alt">
+    <div class="section-header">
+        <h2>Book Your Laundry</h2>
+        <p style="color: var(--text-muted);">Schedule a pickup or reserve a machine.</p>
+    </div>
+    
+    <div class="contact-container">
+        <form class="contact-form" id="bookingForm">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" placeholder="Enter Your Name" required>
                 </div>
-                <div class="grid3">
-                    <article class="card">
-                        <h3>Quick Wash</h3>
-                        <p class="price">Rs 20</p>
-                        <ul>
-                            <li>15 minute cycle</li>
-                            <li>Light load</li>
-                            <li>Detergent not included</li>
-                        </ul>
-                    </article>
-                    <article class="card">
-                        <h3>Standard Plan</h3>
-                        <p class="price">Rs 259 / month</p>
-                        <ul>
-                            <li>Up to 25 pairs</li>
-                            <li>Wash + fold + iron</li>
-                            <li>Priority service</li>
-                        </ul>
-                    </article>
-                    <article class="card dark">
-                        <h3>Unit Timings</h3>
-                        <p><small>Machine Access</small></p>
-                        <p class="price">24 x 7</p>
-                        <ul>
-                            <li>Payment: UPI</li>
-                            <li>Support: 7 AM - 10 PM</li>
-                        </ul>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <section id="book" style="animation: fadeUp 0.85s ease both;">
-            <div class="container">
-                <div class="section-head">
-                    <h2>Book Your Slot</h2>
-                    <p>Fill the form below to request pickup.</p>
-                </div>
-                <div class="contact-grid">
-                    <form action="#" method="post">
-                        <div class="row">
-                            <div class="field">
-                                <label for="name">Full Name</label>
-                                <input type="text" id="name" name="name" required>
-                            </div>
-                            <div class="field">
-                                <label for="phone">Phone Number</label>
-                                <input type="tel" id="phone" name="phone" required>
-                            </div>
-                        </div>
-
-                        <div class="row">
-                            <div class="field">
-                                <label for="hostel">Hostel Block</label>
-                                <select id="hostel" name="hostel" required>
-                                    <option value="">Select</option>
-                                    <option>Azad Bhawan</option>
-                                    <option>Atal Bhawan</option>
-                                    <option>Tagore Bhawan</option>
-                                    <option>Shastri Bhawan</option>
-                                    <option>Sarojini Bhawan</option>
-                                </select>
-                            </div>
-                            <div class="field">
-                                <label for="room">Room Number</label>
-                                <input type="text" id="room" name="room" required>
-                            </div>
-                        </div>
-
-                        <div class="field">
-                            <label for="service">Service Type</label>
-                            <select id="service" name="service" required>
-                                <option value="">Select</option>
-                                <option>Basic Plan (Rs 159)</option>
-                                <option>Standard Plan (Rs 259)</option>
-                                <option>Premium Plan (Rs 349)</option>
-                                <option>Self Wash Reservation</option>
-                            </select>
-                        </div>
-
-                        <div class="field">
-                            <label for="date">Preferred Date</label>
-                            <input type="date" id="date" name="date" required>
-                        </div>
-
-                        <div class="field">
-                            <label for="note">Extra Note (optional)</label>
-                            <textarea id="note" name="note" rows="3"></textarea>
-                        </div>
-
-                        <button type="submit" class="btn">Submit Booking</button>
-                    </form>
-
-                    <aside class="help">
-                        <h3>Support</h3>
-                        <p><strong>WhatsApp:</strong> +91 98765 43210</p>
-                        <p><strong>Email:</strong> support@laundryx.com</p>
-                        <p>Please keep your student ID ready during pickup.</p>
-                    </aside>
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" placeholder="Enter Your Phone Number" required>
                 </div>
             </div>
-        </section>
-    </main>
 
-    <footer>
-        <div class="container">&copy; 2026 LaundryXpress - Web Development Project</div>
-    </footer>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="hostel">Hostel Block</label>
+                    <select id="hostel">
+                        <option>Sardar Bhawan A|B|C</option>
+                        <option>AZAD Bhawan A|B|C|D</option>
+                        <option>Atal Bhawan A|B</option>
+                        <option>Tagore Bhawan A|B|C</option>
+                        <option>Dhyan Bhawan</option>
+                        <option>Shastri Bhawan A|B|C</option>
+                        <option>Kalam Bhawan A|B|C</option>
+                        <option>Milkha Bhawan A</option>
+                        <option>Sarojini Bhawan A|B|C</option>
+                        <option>Teresa Bhawan A|B|C|D</option>
+                        <option>Indira Bhawan A|B|C</option>
+                        <option>Janki Bhawan</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="room">Room Number</label>
+                    <input type="text" id="room" placeholder="Ex: A-713/8" required>
+                </div>
+            </div>
+
+            <div class="form-group full">
+                <label for="service">Select Service Type</label>
+                <select id="service">
+                    <option value="Standard Plan">Standard Plan (₹159)</option>
+                    <option value="Basic Plan">Basic Plan (₹259)</option>
+                    <option value="Premium Plan">Premium Plan (₹349)</option>
+                    <option value="Self Wash">Self Wash Reservation</option>
+                </select>
+            </div>
+
+            <div class="form-group full">
+                <label for="date">Preferred Date</label>
+                <input type="date" id="date" required>
+            </div>
+
+            <button type="submit" class="btn-primary" style="width: 100%; justify-content: center; margin-top: 10px;">
+                Confirm Booking
+            </button>
+        </form>
+
+        <div class="info-box">
+            <h3>Need Help?</h3>
+            <div class="info-item">
+                <i class="fa-brands fa-whatsapp" style="font-size: 1.5rem;"></i>
+                <div>
+                    <div style="font-size: 0.8rem; opacity: 0.8;">WhatsApp Support</div>
+                    <strong>+91 98765 43210</strong>
+                </div>
+            </div>
+            <div class="info-item">
+                <i class="fa-regular fa-envelope" style="font-size: 1.5rem;"></i>
+                <div>
+                    <div style="font-size: 0.8rem; opacity: 0.8;">Email Us</div>
+                    <strong>support@laundryx.com</strong>
+                </div>
+            </div>
+            <hr style="border: 0; border-top: 1px solid rgba(255,255,255,0.2); margin: 20px 0;">
+            <p style="font-size: 0.85rem; opacity: 0.9;">
+                <strong>Note:</strong> Pickup agents will call you 10 minutes before reaching your hostel block.
+            </p>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p>&copy; 2025 LaundryXpress. All Rights Reserved.</p>
+</footer>
+
+<script>
+    document.getElementById('date').valueAsDate = new Date();
+  
+    document.getElementById('bookingForm').addEventListener('submit', function(e) {
+        e.preventDefault(); 
+        
+        const name = document.getElementById('name').value;
+        const service = document.getElementById('service').value;
+        
+        alert(`Success! \n\nHi ${name}, your request for "${service}" has been received. Our team will contact you shortly.`);
+        
+        this.reset();
+    });
+    
+    const sections = document.querySelectorAll('section');
+    const navLi = document.querySelectorAll('nav a');
+
+    window.addEventListener('scroll', () => {
+        let current = '';
+        sections.forEach(section => {
+            const sectionTop = section.offsetTop;
+            if (scrollY >= sectionTop - 150) {
+                current = section.getAttribute('id');
+            }
+        });
+
+        navLi.forEach(li => {
+            li.classList.remove('active');
+            if (li.getAttribute('href').includes(current)) {
+                li.classList.add('active');
+            }
+        });
+    });
+</script>
+
 </body>
 </html>
-
-
-
-
-
